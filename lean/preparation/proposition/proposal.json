@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every natural number $n\\ge5$",
+      "id": "index-and-guard",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge1$, let $a(n)$ be the largest positive integer $m<n$ satisfying $m\\nmid n$ and $\\gcd(m,n)>1$.",
+      "id": "positive-strict-interval-and-exclusions",
+      "lean_fragment": "((Finset.Ico 1 n).filter (fun m => ¬ m ∣ n ∧ ¬ Nat.Coprime m n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge1$, let $a(n)$ be the largest positive integer $m<n$ satisfying $m\\nmid n$ and $\\gcd(m,n)>1$. Set $a(n)=0$ if there is no such $m$.",
+      "id": "maximum-and-empty-default",
+      "lean_fragment": "((Finset.Ico 1 n).filter (fun m => ¬ m ∣ n ∧ ¬ Nat.Coprime m n)).sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge2$, let $p(n)$ be the smallest prime divisor of $n$. The companion sequences are $\\mathrm{A046666}(n)=n-p(n)$",
+      "id": "least-prime-factor-companion",
+      "lean_fragment": "n - n.minFac",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{A046667}(n)=\\left\\lfloor\\mathrm{A046666}(n)/2\\right\\rfloor$. The division by two is exact for $n\\ge5$.",
+      "id": "halving-companion",
+      "lean_fragment": "(n - n.minFac) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Mathar’s conjecture that for every natural number $n\\ge5$, the term $a(n)$ of OEIS A073759 satisfies\n\n$$\na(n)=2\\,\\mathrm{A046667}(n).\n$$",
+      "id": "full-doubled-identity",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n →\n    ((Finset.Ico 1 n).filter (fun m => ¬ m ∣ n ∧ ¬ Nat.Coprime m n)).sup id =\n      2 * ((n - n.minFac) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
+  "reading": {
+    "en": {
+      "contribution": "The target records Mathar’s exact identity for all natural indices at least five. It preserves the eligible maximum, its empty-set value, and the doubled A046667 term.",
+      "credit": "Labos Elemer contributed the A073759 sequence entry in 2002. R. J. Mathar proposed the identity on 15 May 2026. Trureturing supplied the complete formal proof in D5.S3.Arith.Primes.MatharA073759.result.",
+      "motivation": "The OEIS entry asks whether the largest positive integer below an index that neither divides it nor is coprime to it can be calculated from the least prime divisor of that index.",
+      "statement": "Prove Mathar’s conjecture that for every natural number $n\\ge5$, the term $a(n)$ of OEIS A073759 satisfies\n\n$$\na(n)=2\\,\\mathrm{A046667}(n).\n$$",
+      "title": "Mathar’s least-prime-factor conjecture for OEIS A073759"
+    },
+    "zh": {
+      "contribution": "冻结命题保留合格候选的最大值与空集取零约定，以及 A046667 项的两倍。等式对每个至少为五的自然数下标提出。",
+      "credit": "Labos Elemer 于 2002 年贡献 A073759 数列条目。R. J. Mathar 于 2026 年 5 月 15 日提出恒等式。Trureturing 提供固定声明 D5.S3.Arith.Primes.MatharA073759.result 的完整形式化证明。",
+      "motivation": "OEIS A073759 取小于给定下标且既不整除该下标也不与它互素的最大正整数。Mathar 的猜想用最小素因子计算这一数列。",
+      "statement": "证明 Mathar 的猜想。对每个满足 $n\\ge5$ 的自然数 $n$，OEIS A073759 的第 $n$ 项 $a(n)$ 满足\n\n$$\na(n)=2\\,\\mathrm{A046667}(n).\n$$",
+      "title": "Mathar 关于 OEIS A073759 的最小素因子公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-152027-6F23-mathar-oeis-a073759-least-prime-factor",
+  "review_scope": {
+    "boundary_cases": "The index four is excluded, with left side zero and right side two. The included prime index five yields zero on both sides and exercises the empty-set convention.",
+    "correspondence": {
+      "conclusion": "The frozen proposition equates the filtered natural supremum with twice the natural quotient of n minus its least prime divisor by two.",
+      "correspondence": "Mathlib’s finite natural interval, divisible and coprime predicates, supremum with zero bottom, Nat.minFac, and natural arithmetic realize each source clause.",
+      "definitions": "A073759 NAME and OFFSET supply the eligible maximum and fallback to zero. The companion NAME fields supply the least-prime-factor subtraction and its halving.",
+      "hypotheses": "The only hypothesis on an index in the identity is five less than or equal to n. The two exclusion tests and positivity of m belong to the left-side definition.",
+      "reviewer": "site-review-F75IZZB_gqz7SdwudhTTH0_EfjRbWRb8YWn_DHX4Ro0",
+      "scope": "There is one independent conjecture in the archived entry. The comments on even indices and composite indices are a restriction and an existence consequence, respectively.",
+      "source_statement": "OEIS A073759 FORMULA at archived HTML line 255 is the signed, dated conjecture that the A073759 term equals twice the A046667 term for each natural index at least five."
+    },
+    "dependencies": "The frozen target only imports Mathlib. Companion definitions are provided by the referenced OEIS entries. The separate proof citation is the fixed later Trureturing result.",
+    "domains": "Indices are natural numbers at least five in the target. The A073759 offset is one, both companion offsets are two, and candidates are positive natural numbers strictly below the index.",
+    "nonvacuity": "The hypothesis holds at five and six. The composite index six has eligible maximum four and twice the companion term equals four.",
+    "preparer": "site-publication-190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
+    "reviewer": "site-review-F75IZZB_gqz7SdwudhTTH0_EfjRbWRb8YWn_DHX4Ro0",
+    "source_sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1",
+    "target_digest": "23c5c6b0e946e4cf8d359206374756e6e9746eb538734d249448f7b221d4ca49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A073759, FORMULA, sole entry, dated 15 May 2026. NAME and OFFSET define the sequence. The definitions used on the right are in the NAME fields of OEIS A046666 and A046667.",
+    "path": "README.md",
+    "prior_credit": "Labos Elemer contributed the A073759 sequence entry in 2002. R. J. Mathar proposed the identity in 2026. The Trureturing theorem D5.S3.Arith.Primes.MatharA073759.result establishes the proposed identity for every natural number at least five.",
+    "revision": "190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
+    "sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1"
+  },
+  "source_digest": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1",
+  "sources": {
+    "README.md": {
+      "sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    ((Finset.Ico 1 n).filter (fun m => ¬ m ∣ n ∧ ¬ Nat.Coprime m n)).sup id =\n      2 * ((n - n.minFac) / 2)\n",
+    "state": "preparing",
+    "target_digest": "23c5c6b0e946e4cf8d359206374756e6e9746eb538734d249448f7b221d4ca49"
+  },
+  "target_id": "proposition"
+}

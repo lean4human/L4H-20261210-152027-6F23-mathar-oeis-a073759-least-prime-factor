@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five is included by the weak inequality. Four is excluded and has sequence value zero while the doubled companion value is two.",
+      "clause": "index-and-guard",
+      "conclusion": "At each allowed index the guard yields the displayed identity for that index, with its original direction and both sides.",
+      "definitions": "The bound concerns the input n. The distinct A073759 offset of one belongs to the sequence definition, outside this guard.",
+      "dependencies": "The statement uses Mathlib natural order and the ordinary implication in Prop. No additional bounds or source assertions appear.",
+      "hypotheses": "There is exactly one target hypothesis, five less than or equal to n. No assumption about evenness, primality, or compositeness enters.",
+      "nonvacuity": "The guard holds at five and six, giving respectively a prime index and a composite index in the quantified range.",
+      "quantifiers": "The quantifier ranges over every natural index, and the implication has the same numerical guard as the OEIS conjecture.",
+      "scope_and_credit": "A073759 FORMULA, archived HTML line 255, is Mathar’s signed and dated universal conjecture. Labos Elemer is credited for the sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and n are outside Ico 1 n. The lower endpoint one is in the interval when n is at least five, but one divides n and is removed.",
+      "clause": "positive-strict-interval-and-exclusions",
+      "conclusion": "The selected candidate set is exactly the one whose maximum supplies the left side of Mathar’s equality.",
+      "definitions": "Finset.Ico 1 n contains precisely the positive naturals strictly below n. The two filter conjuncts are nondivisibility and failure of coprimality.",
+      "dependencies": "The filter uses Nat.Coprime and natural divisibility. For these candidates the natural gcd is positive, so failure of coprimality means gcd strictly greater than one.",
+      "hypotheses": "Both exclusions apply jointly. The divisibility predicate has candidate m on the divisor side, and gcd greater than one encodes failure of coprimality.",
+      "nonvacuity": "At the allowed index six, m equal to four belongs to the filter. It is positive, below six, a nondivisor of six, and has gcd two with six.",
+      "quantifiers": "For any fixed eligible index n the filter ranges over finitely many natural candidates m, rather than restricting n to any subclass.",
+      "scope_and_credit": "This clause comes from A073759 NAME and its positive-index context, supported by the COMMENTS gcd criterion. It supplies the original sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the included prime index five the filter is empty and the value is zero, consistent with the source comment on prime indices.",
+      "clause": "maximum-and-empty-default",
+      "conclusion": "The left-hand value is the maximum if at least one candidate exists and zero otherwise, as in the original sequence.",
+      "definitions": "The identity function sends each eligible candidate to itself, so the natural supremum over the finite set returns its maximum, with bottom zero when empty.",
+      "dependencies": "The encoding relies on Finset.sup with id and the bottom element of the natural order, supplied by Mathlib.",
+      "hypotheses": "The maximum uses exactly the interval and both exclusions. There is no assumption that the eligible set is nonempty.",
+      "nonvacuity": "At six the eligible maximum is four. Thus the same expression handles positive output as well as the empty case at five.",
+      "quantifiers": "For each n the supremum is over the already filtered finite set of natural candidates m. It introduces no existential premise on n.",
+      "scope_and_credit": "The maximum and fallback are from A073759 NAME at archived HTML line 131. They belong to the definition credited through the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an in-range prime n, Nat.minFac n is n and the difference is zero. Values of Nat.minFac below the OEIS offset do not enter.",
+      "clause": "least-prime-factor-companion",
+      "conclusion": "The numerator on the right is exactly the A046666 input to halving. It depends on the same index n as the left side.",
+      "definitions": "Nat.minFac gives the least prime divisor for the relevant indices, and n minus that divisor is the A046666 value.",
+      "dependencies": "The numerator uses Mathlib Nat.minFac and natural subtraction. Their meanings agree with the archived A046666 NAME on this restricted domain.",
+      "hypotheses": "The target guard implies that n is greater than one and that its least prime divisor is at most n, so natural subtraction agrees with ordinary nonnegative subtraction.",
+      "nonvacuity": "Six is allowed and has least prime factor two, so A046666 evaluated there is four, a nonzero companion value.",
+      "quantifiers": "The companion sequence starts at natural index two. All indices quantified in the target satisfy that domain.",
+      "scope_and_credit": "A046666 is a companion definition at its NAME and OFFSET. Its archived quote supplies notation for Mathar’s conjecture and makes no independent demand for proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At five the quotient is zero, and at six it is two. The out-of-range index four still has exact halving and illustrates the distinction between exactness and the conjecture.",
+      "clause": "halving-companion",
+      "conclusion": "The parenthesized quotient is the A046667 value, so the frozen multiplication by two applies to the complete quotient.",
+      "definitions": "Natural division by two is the floor of A046666 divided by two. It realizes the companion definition on the relevant natural indices.",
+      "dependencies": "Natural division and Nat.minFac are the only inputs to the quotient beyond natural arithmetic. The source archive records parity for exactness.",
+      "hypotheses": "The exact division statement holds throughout the target domain. For even n the least prime divisor is two, and for odd n both n and its least prime divisor are odd.",
+      "nonvacuity": "At six the quotient is two. This shows the right-hand term is meaningful and does not rely on a zero numerator.",
+      "quantifiers": "The companion halving is evaluated at the same natural index n for each instance in the conjecture.",
+      "scope_and_credit": "A046667 NAME is quoted in the source link title and the Trureturing archive. It defines the companion term and carries no proof claim of its own.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint five is included and gives zero on both sides. At four the sequence is zero and the right side is two, below the original guard.",
+      "clause": "full-doubled-identity",
+      "conclusion": "The conclusion preserves the literal doubled A046667 equality with the eligible maximum on the left and twice the natural quotient on the right.",
+      "definitions": "Substituting the two companion definitions and the eligible maximum with its zero default gives exactly the expressions in the Lean equality.",
+      "dependencies": "The target imports Mathlib. The separate candidate solution cites the fixed Trureturing theorem result, whose claim unfolds to this entire proposition.",
+      "hypotheses": "The frozen implication has only the stated index guard. Candidate properties occur inside the definition of a(n), where the NAME places them.",
+      "nonvacuity": "The equality applies at indices with distinct outcomes, for instance zero at five and four at six, under the same lower bound.",
+      "quantifiers": "The full formula is a universal statement over the natural indices that satisfy five less than or equal to n.",
+      "scope_and_credit": "R. J. Mathar proposed the identity in A073759 FORMULA on 15 May 2026. Trureturing receives credit for the later complete formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb179b88edecc2838dbac155962e48386e750a0e17ff6c98392c8db4ce1b972f",
+  "repository": "lean4human/L4H-20261210-152027-6F23-mathar-oeis-a073759-least-prime-factor",
+  "reviewer_operation": "site-review-F75IZZB_gqz7SdwudhTTH0_EfjRbWRb8YWn_DHX4Ro0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked A073759 NAME, OFFSET, COMMENTS and its sole FORMULA entry against the frozen manuscript and Lean. The source supplies one independent universal equality. The finite positive interval, both exclusions, maximum and zero fallback, least prime divisor, companion halving, factor two and the lower bound are all represented. The even-index restriction and composite-index existence comment are accounted for in their original scope. The later fixed Trureturing result covers the entire equality and its credit is separate from the original proposal.",
+  "source_digest": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1",
+  "target_id": "proposition"
+}
