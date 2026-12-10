@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-152027-6F23-mathar-oeis-a073759-least-prime-factor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Mathar’s conjecture that for every natural number $n\\ge5$, the term $a(n)$ of OEIS A073759 satisfies\n\n$$\na(n)=2\\,\\mathrm{A046667}(n).\n$$",
+          "title": "Mathar’s least-prime-factor conjecture for OEIS A073759",
+          "value": "The identity determines the largest eligible integer below each index from the index and its smallest prime divisor. The same formula gives zero at prime indices."
+        },
+        "zh": {
+          "statement": "证明 Mathar 的猜想。对每个满足 $n\\ge5$ 的自然数 $n$，OEIS A073759 的第 $n$ 项 $a(n)$ 满足\n\n$$\na(n)=2\\,\\mathrm{A046667}(n).\n$$",
+          "title": "Mathar 关于 OEIS A073759 的最小素因子公式猜想",
+          "value": "该恒等式用下标及其最小素因子确定小于该下标且满足条件的最大整数。在素数下标处，同一公式给出零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A073759, FORMULA, sole entry, dated 15 May 2026. NAME and OFFSET define the sequence. The definitions used on the right are in the NAME fields of OEIS A046666 and A046667.",
+        "path": "README.md",
+        "prior_credit": "Labos Elemer contributed the A073759 sequence entry in 2002. R. J. Mathar proposed the identity in 2026. The Trureturing theorem D5.S3.Arith.Primes.MatharA073759.result establishes the proposed identity for every natural number at least five.",
+        "revision": "190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
+        "sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1"
+      },
+      "state": "preparing",
+      "target_digest": "23c5c6b0e946e4cf8d359206374756e6e9746eb538734d249448f7b221d4ca49"
+    }
+  }
 }
