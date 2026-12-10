@@ -24,6 +24,30 @@
           "value": "该恒等式用下标及其最小素因子确定小于该下标且满足条件的最大整数。在素数下标处，同一公式给出零。"
         }
       },
+      "review": {
+        "boundary_cases": "The index four is excluded, with left side zero and right side two. The included prime index five yields zero on both sides and exercises the empty-set convention.",
+        "correspondence": {
+          "conclusion": "The frozen proposition equates the filtered natural supremum with twice the natural quotient of n minus its least prime divisor by two.",
+          "correspondence": "Mathlib’s finite natural interval, divisible and coprime predicates, supremum with zero bottom, Nat.minFac, and natural arithmetic realize each source clause.",
+          "definitions": "A073759 NAME and OFFSET supply the eligible maximum and fallback to zero. The companion NAME fields supply the least-prime-factor subtraction and its halving.",
+          "hypotheses": "The only hypothesis on an index in the identity is five less than or equal to n. The two exclusion tests and positivity of m belong to the left-side definition.",
+          "reviewer": "site-review-F75IZZB_gqz7SdwudhTTH0_EfjRbWRb8YWn_DHX4Ro0",
+          "scope": "There is one independent conjecture in the archived entry. The comments on even indices and composite indices are a restriction and an existence consequence, respectively.",
+          "source_statement": "OEIS A073759 FORMULA at archived HTML line 255 is the signed, dated conjecture that the A073759 term equals twice the A046667 term for each natural index at least five."
+        },
+        "dependencies": "The frozen target only imports Mathlib. Companion definitions are provided by the referenced OEIS entries. The separate proof citation is the fixed later Trureturing result.",
+        "domains": "Indices are natural numbers at least five in the target. The A073759 offset is one, both companion offsets are two, and candidates are positive natural numbers strictly below the index.",
+        "evidence": {
+          "audit_sha256": "9dbb8ce2599c91ecfe384e493c8876d8934a03de09175672cb447dafa4feed75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb179b88edecc2838dbac155962e48386e750a0e17ff6c98392c8db4ce1b972f"
+        },
+        "nonvacuity": "The hypothesis holds at five and six. The composite index six has eligible maximum four and twice the companion term equals four.",
+        "preparer": "site-publication-190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
+        "reviewer": "site-review-F75IZZB_gqz7SdwudhTTH0_EfjRbWRb8YWn_DHX4Ro0",
+        "source_sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1",
+        "target_digest": "23c5c6b0e946e4cf8d359206374756e6e9746eb538734d249448f7b221d4ca49"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "190f2b4b9969f1aaf2f0d5e54a93f818ac21771a",
         "sha256": "939c06ad4157515be8f80874f1da83e04d9b8a8788bb695840aac0b0d616f4b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23c5c6b0e946e4cf8d359206374756e6e9746eb538734d249448f7b221d4ca49"
     }
   }
